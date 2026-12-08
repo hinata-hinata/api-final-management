@@ -12,7 +12,8 @@ create table if not exists questions (
                            choice_3 text not null,
                            choice_4 text not null,
                            correct_choice int not null check (correct_choice between 1 and 4),
-                           explanation text not null
+                           explanation text not null,
+                           genre text not null
 );
 
 create unique index if not exists uq_questions_question_text
