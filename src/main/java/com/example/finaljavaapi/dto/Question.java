@@ -12,4 +12,5 @@ public class Question {
   private String choice4;
   private String correctChoice;
   private String explanation;
+  private String genre;
 }
