@@ -11,8 +11,8 @@ public interface QuestionMapper {
 
   @Select("""
     select id, question_text, choice_1, choice_2, choice_3, choice_4
-    from travel_quiz
-    where genre = ${genre}
+    from questions
+    where genre = #{genre}
     order by id
   """)
   List<Question> selectQuestionByGenre(String genre);

@@ -1,6 +1,7 @@
 package com.example.finaljavaapi.service;
 
 import com.example.finaljavaapi.dto.Question;
+import com.example.finaljavaapi.dto.QuestionResponse;
 import com.example.finaljavaapi.repository.QuestionRepository;
 import org.springframework.stereotype.Service;
 
@@ -14,9 +15,9 @@ public class QuestionService {
     this.questionRepository = questionRepository;
   }
 
-  public List<Question> findByGenre(String genre) {
+  public List<QuestionResponse> findByGenre(String genre) {
     return questionRepository.findByGenre(genre).stream()
-            .map(question -> new Question(
+            .map(question -> new QuestionResponse(
                     question.getId(),
                     question.getQuestionText(),
                     List.of(
