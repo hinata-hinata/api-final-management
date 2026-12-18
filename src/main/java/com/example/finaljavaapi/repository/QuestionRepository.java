@@ -14,7 +14,13 @@ public class QuestionRepository {
     this.questionMapper = questionMapper;
   }
 
+  //ジャンル分け
   public List<Question> findByGenre(String genre){
     return questionMapper.selectQuestionByGenre(genre);
+  }
+
+  //回答
+  public Question findById(int id) {
+    return questionMapper.selectQuestionById(id);
   }
 }

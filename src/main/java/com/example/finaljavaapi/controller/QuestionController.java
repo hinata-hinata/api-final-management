@@ -1,11 +1,9 @@
 package com.example.finaljavaapi.controller;
 
+import com.example.finaljavaapi.dto.QuestionAnswer;
 import com.example.finaljavaapi.dto.QuestionResponse;
 import com.example.finaljavaapi.service.QuestionService;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestParam;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
@@ -21,5 +19,12 @@ public class QuestionController {
   @GetMapping
   public List<QuestionResponse> findByGenre(@RequestParam("genre") String genre) {
     return questionService.findByGenre(genre);
+  }
+
+  @PostMapping("/{id}/answer")
+  public QuestionAnswer answer(
+          @PathVariable("id") int id,
+          @RequestBody QuestionAnswer request) {
+    return questionService.checkAnswer(id, request.selectedChoice());
   }
 }

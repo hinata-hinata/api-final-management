@@ -10,7 +10,7 @@ public class Question {
   private String choice2;
   private String choice3;
   private String choice4;
-  private String correctChoice;
+  private int correctChoice;
   private String explanation;
   private String genre;
 }
